@@ -412,7 +412,7 @@
                     @if(file_exists(public_path('assets/img/flow/step1.png')))
                         <img src="{{ asset('assets/img/flow/step1.png') }}" alt="Step 1" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
                     @else
-                        🍽️
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6Z"/></svg>
                     @endif
                 </div>
                 <div style="font-size:1.25rem;font-weight:700;font-family:'Playfair Display',serif;margin-bottom:.75rem; color:#f5e6d3;">1. Pilih Menu Favorit</div>
@@ -423,7 +423,7 @@
                     @if(file_exists(public_path('assets/img/flow/step2.png')))
                         <img src="{{ asset('assets/img/flow/step2.png') }}" alt="Step 2" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
                     @else
-                        📅
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
                     @endif
                 </div>
                 <div style="font-size:1.25rem;font-weight:700;font-family:'Playfair Display',serif;margin-bottom:.75rem; color:#f5e6d3;">2. Amankan Meja</div>
@@ -434,7 +434,7 @@
                     @if(file_exists(public_path('assets/img/flow/step3.png')))
                         <img src="{{ asset('assets/img/flow/step3.png') }}" alt="Step 3" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
                     @else
-                        ☕
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
                     @endif
                 </div>
                 <div style="font-size:1.25rem;font-weight:700;font-family:'Playfair Display',serif;margin-bottom:.75rem; color:#f5e6d3;">3. Tiba & Nikmati</div>
@@ -458,12 +458,9 @@
                 <div class="stars">★★★★★</div>
                 <h4 style="font-size:1.1rem;margin-bottom:.75rem;color:#f5e6d3;">APPROVED ALL! 10/10</h4>
                 <p style="color:#a68a76;font-size:.95rem;line-height:1.6;margin-bottom:1.5rem;">"Semuanya enakkkkkkk, good service. Tempatnya luas trus ada yg jaga parkir jd gak worry. harganya sgt ramah dikantoooongg. Cocok bgt buat nyantai n chill nugas dan kuliah disini jg bisa hehehee"</p>
-                <div style="display:flex;align-items:center;gap:1rem;">
-                    <img src="https://via.placeholder.com/50x50" alt="Fitriana" style="border-radius:50%;">
-                    <div>
-                        <div style="font-weight:700;font-size:.9rem;color:#f5e6d3;">Fitriana Harjati</div>
-                        <div style="font-size:.8rem;color:#a68a76;">Local Guide</div>
-                    </div>
+                <div style="display:flex;align-items:center;gap:0.75rem;margin-top:auto;padding-top:1.25rem;border-top:1px solid rgba(212,168,67,0.15);">
+                    <div style="width: 25px; height: 2px; background: var(--gold);"></div>
+                    <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;color:var(--gold-light);letter-spacing:0.5px;">Fitriana Harjati</div>
                 </div>
             </div>
             
@@ -472,12 +469,9 @@
                 <div class="stars">★★★★★</div>
                 <h4 style="font-size:1.1rem;margin-bottom:.75rem;color:#f5e6d3;">Warkop Sejuta Kejutan</h4>
                 <p style="color:#a68a76;font-size:.95rem;line-height:1.6;margin-bottom:1.5rem;">"Warkop dengan sejuta kejutan 🥳😎👍.. Dengan CEO yang humble.. menikmati WARKOP dengan nuansa baru.. nice WARKOP DKI.. Pokoknya tempat ngopi paling asik deh di Tangerang."</p>
-                <div style="display:flex;align-items:center;gap:1rem;">
-                    <img src="https://via.placeholder.com/50x50" alt="Abdul" style="border-radius:50%;">
-                    <div>
-                        <div style="font-weight:700;font-size:.9rem;color:#f5e6d3;">Abdul Mukti</div>
-                        <div style="font-size:.8rem;color:#a68a76;">Local Guide</div>
-                    </div>
+                <div style="display:flex;align-items:center;gap:0.75rem;margin-top:auto;padding-top:1.25rem;border-top:1px solid rgba(212,168,67,0.15);">
+                    <div style="width: 25px; height: 2px; background: var(--gold);"></div>
+                    <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;color:var(--gold-light);letter-spacing:0.5px;">Abdul Mukti</div>
                 </div>
             </div>
 
@@ -486,12 +480,9 @@
                 <div class="stars">★★★★★</div>
                 <h4 style="font-size:1.1rem;margin-bottom:.75rem;color:#f5e6d3;">Spot Ngopi Cozy Abis!</h4>
                 <p style="color:#a68a76;font-size:.95rem;line-height:1.6;margin-bottom:1.5rem;">"Vibe-nya cozy abis dan bikin betah. Konsep 'Diatas Keridhoan Ibu' ini bener-bener berkesan – kayak ngingetin kita buat selalu bersyukur dan restu orang tua. Bukan sekadar nongkrong, tapi juga refleksi diri."</p>
-                <div style="display:flex;align-items:center;gap:1rem;">
-                    <img src="https://via.placeholder.com/50x50" alt="Sahriyadi" style="border-radius:50%;">
-                    <div>
-                        <div style="font-weight:700;font-size:.9rem;color:#f5e6d3;">Sahriyadi Maulana</div>
-                        <div style="font-size:.8rem;color:#a68a76;">Local Guide</div>
-                    </div>
+                <div style="display:flex;align-items:center;gap:0.75rem;margin-top:auto;padding-top:1.25rem;border-top:1px solid rgba(212,168,67,0.15);">
+                    <div style="width: 25px; height: 2px; background: var(--gold);"></div>
+                    <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;color:var(--gold-light);letter-spacing:0.5px;">Sahriyadi Maulana</div>
                 </div>
             </div>
         </div>
@@ -508,10 +499,12 @@
         </p>
         <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
             <a href="{{ route('reservation.create') }}" class="btn btn-gold btn-lg" style="padding:1.25rem 2.5rem;font-size:1.1rem;box-shadow:0 8px 25px rgba(212,168,67,.5);">
-                🚀 Pesan Meja Sekarang
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9l20-7z"/></svg>
+                Pesan Meja Sekarang
             </a>
             <a href="https://wa.me/{{ config('warkop.whatsapp_number') }}" target="_blank" class="btn btn-outline btn-lg" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3);">
-                💬 Butuh Bantuan? Chat Kami
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"/></svg>
+                Butuh Bantuan? Chat Kami
             </a>
         </div>
     </div>

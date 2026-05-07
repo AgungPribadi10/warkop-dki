@@ -13,17 +13,6 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // ─── Owner User ───────────────────────────────────────────────────────
-        User::firstOrCreate(
-            ['email' => 'owner@warkopdk93.com'],
-            [
-                'name'     => 'Owner Warkop DKI 93',
-                'password' => Hash::make('password'),
-                'role'     => 'owner',
-                'qr_token' => 'QR-OWNER-' . \Illuminate\Support\Str::random(16),
-            ]
-        );
-
         // ─── Admin User ───────────────────────────────────────────────────────
         User::firstOrCreate(
             ['email' => 'admin@warkopdk93.com'],
@@ -31,7 +20,6 @@ class DatabaseSeeder extends Seeder
                 'name'     => 'Admin Warkop DKI 93',
                 'password' => Hash::make('password'),
                 'role'     => 'admin',
-                'qr_token' => 'QR-ADMIN-' . \Illuminate\Support\Str::random(16),
             ]
         );
 
@@ -56,7 +44,6 @@ class DatabaseSeeder extends Seeder
                     'name'     => $k['name'],
                     'password' => Hash::make('password'),
                     'role'     => 'karyawan',
-                    'qr_token' => 'QR-' . strtoupper(\Illuminate\Support\Str::random(24)),
                 ]
             );
         }

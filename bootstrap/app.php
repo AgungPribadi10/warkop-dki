@@ -15,6 +15,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => \App\Http\Middleware\RoleMiddleware::class,
         ]);
 
+        $middleware->validateCsrfTokens(except: [
+            '/midtrans/callback',
+        ]);
+
         // When a logged-in user visits /login, redirect to their role dashboard
         $middleware->redirectUsersTo(function ($request) {
             return match ($request->user()?->role) {

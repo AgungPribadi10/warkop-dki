@@ -33,7 +33,7 @@ class OrderService
                 'reservation_id'  => $reservationId,
                 'customer_name'   => $customerData['customer_name'],
                 'customer_phone'  => $customerData['customer_phone'],
-                'customer_email'  => $customerData['customer_email'],
+
                 'subtotal'        => $subtotal,
                 'tax'             => $tax,
                 'total'           => $total,

@@ -35,11 +35,6 @@
                     @error('phone') <span class="invalid-feedback">{{ $message }}</span> @enderror
                 </div>
             </div>
-            <div class="form-group">
-                <label class="form-label">Email <span style="color:var(--danger);">*</span></label>
-                <input type="email" name="email" class="form-control {{ $errors->has('email') ? 'is-invalid' : '' }}" value="{{ old('email') }}" placeholder="email@anda.com" required>
-                @error('email') <span class="invalid-feedback">{{ $message }}</span> @enderror
-            </div>
 
             <!-- Schedule -->
             <h3 style="font-size:1rem;font-weight:700;color:var(--coffee-dark);margin-bottom:1.25rem;margin-top:1.5rem;padding-bottom:.75rem;border-bottom:2px solid var(--coffee-cream);display:flex;align-items:center;">

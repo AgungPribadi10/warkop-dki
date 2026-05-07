@@ -217,27 +217,9 @@
             </a>
             @endif
 
-            {{-- ── Owner-only sidebar ── --}}
-            @if(auth()->user()->isOwner())
-            <div class="sidebar-section">Owner Panel</div>
-            <a href="{{ route('owner.dashboard') }}" class="{{ request()->routeIs('owner.dashboard') ? 'active' : '' }}">
-                <span class="icon"><i data-lucide="bar-chart-big"></i></span> Analitik Bisnis
-            </a>
-            <a href="{{ route('owner.revenue') }}" class="{{ request()->routeIs('owner.revenue') ? 'active' : '' }}">
-                <span class="icon"><i data-lucide="banknote"></i></span> Total Revenue
-            </a>
-            <a href="{{ route('owner.staff') }}" class="{{ request()->routeIs('owner.staff') ? 'active' : '' }}">
-                <span class="icon"><i data-lucide="users"></i></span> Monitor Karyawan
-            </a>
-            @endif
 
-            {{-- ── Karyawan-only sidebar ── --}}
-            @if(auth()->user()->isKaryawan())
-            <div class="sidebar-section">Karyawan</div>
-            <a href="{{ route('karyawan.absensi') }}" class="{{ request()->routeIs('karyawan.absensi') ? 'active' : '' }}">
-                <span class="icon"><i data-lucide="clock"></i></span> Absensi
-            </a>
-            @endif
+
+
         </nav>
     </div>
 

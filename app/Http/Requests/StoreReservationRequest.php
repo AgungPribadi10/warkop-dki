@@ -18,7 +18,7 @@ class StoreReservationRequest extends FormRequest
         return [
             'name'         => ['required', 'string', 'max:100'],
             'phone'        => ['required', 'string', 'regex:/^(\+62|62|0)8[1-9][0-9]{6,12}$/'],
-            'email'        => ['required', 'email', 'max:150'],
+
             'date'         => ['required', 'date', 'after_or_equal:today'],
             'time'         => ['required', 'string', 'in:' . implode(',', config('warkop.reservation_time_slots'))],
             'people_count' => ['required', 'integer', 'min:1', 'max:50'],
@@ -33,8 +33,7 @@ class StoreReservationRequest extends FormRequest
             'name.required'         => 'Nama wajib diisi.',
             'phone.required'        => 'Nomor HP wajib diisi.',
             'phone.regex'           => 'Format nomor HP tidak valid. Gunakan format: 08xxx atau +628xxx',
-            'email.required'        => 'Email wajib diisi.',
-            'email.email'           => 'Format email tidak valid.',
+
             'date.required'         => 'Tanggal reservasi wajib diisi.',
             'date.after_or_equal'   => 'Tanggal reservasi tidak boleh di masa lalu.',
             'time.required'         => 'Jam reservasi wajib dipilih.',

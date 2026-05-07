@@ -60,7 +60,7 @@ class ReservationService
                 'table_id'     => $data['table_id'],
                 'name'         => $data['name'],
                 'phone'        => $data['phone'],
-                'email'        => $data['email'],
+
                 'date'         => $data['date'],
                 'time'         => $data['time'],
                 'people_count' => $data['people_count'],
@@ -68,13 +68,7 @@ class ReservationService
                 'status'       => Reservation::STATUS_PENDING,
             ]);
 
-            // Kirim Email Konfirmasi
-            try {
-                Mail::to($reservation->email)->send(new ReservationConfirmationMail($reservation));
-            } catch (\Exception $e) {
-                // Log error tapi jangan gagalkan reservasi
-                \Log::error('Gagal mengirim email reservasi: ' . $e->getMessage());
-            }
+
 
             return $reservation;
         });

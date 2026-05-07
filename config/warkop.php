@@ -53,7 +53,6 @@ return [
     'payment_methods' => [
         'qris'          => 'QRIS',
         'bank_transfer' => 'Transfer Bank',
-        'cash'          => 'Tunai',
     ],
 
     // Lokasi meja

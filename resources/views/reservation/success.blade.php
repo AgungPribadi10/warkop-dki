@@ -73,7 +73,7 @@
         </div>
 
         <p style="font-size:.8rem;color:var(--text-muted);margin-top:1.5rem;line-height:1.6;">
-            Detail reservasi juga telah dikirim ke <strong>{{ $reservation->email }}</strong>.<br>
+
             Mohon tiba tepat waktu. Reservasi dapat dibatalkan otomatis jika tidak hadir dalam 15 menit dari jam booking.
         </p>
     </div>

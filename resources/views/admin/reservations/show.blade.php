@@ -53,8 +53,7 @@
                             <i data-lucide="mail" style="width: 20px;"></i>
                         </div>
                         <div>
-                            <div style="font-size: 0.7rem; color: #8c7365; text-transform: uppercase; font-weight: 700;">Alamat Email</div>
-                            <div style="font-weight: 700; color: var(--coffee); font-size: 1rem;">{{ $reservation->email ?? '-' }}</div>
+
                         </div>
                     </div>
 

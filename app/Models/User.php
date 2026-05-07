@@ -23,7 +23,6 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
-        'qr_token',
     ];
 
     /**
@@ -35,11 +34,6 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
-
-    public function isOwner(): bool
-    {
-        return $this->role === 'owner';
-    }
 
     public function isAdmin(): bool
     {

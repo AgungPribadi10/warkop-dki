@@ -39,9 +39,8 @@ class AuthenticatedSessionController extends Controller
     protected function authenticated(Request $request): RedirectResponse
     {
         $route = match ($request->user()->role) {
-            'owner'    => route('owner.dashboard'),
+
             'admin'    => route('admin.dashboard'),
-            'karyawan' => route('karyawan.absensi'),
             default    => route('home'),
         };
 

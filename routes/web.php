@@ -12,10 +12,6 @@ use App\Http\Controllers\MenuController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ReservationController;
-use App\Http\Controllers\Owner\DashboardController as OwnerDashboardController;
-use App\Http\Controllers\Owner\RevenueController as OwnerRevenueController;
-use App\Http\Controllers\Owner\StaffController as OwnerStaffController;
-use App\Http\Controllers\Karyawan\AbsensiController as KaryawanAbsensiController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -57,6 +53,9 @@ Route::get('/order/{code}', [OrderController::class, 'show'])->name('order.show'
 // Payment
 Route::post('/pembayaran/{payment}/proses', [PaymentController::class, 'process'])->name('payment.process');
 
+// Midtrans Callback
+Route::post('/midtrans/callback', [\App\Http\Controllers\MidtransController::class, 'callback'])->name('midtrans.callback');
+
 /*
 |--------------------------------------------------------------------------
 | Auth Routes (Breeze - Single Login Page)
@@ -78,7 +77,7 @@ Route::middleware('auth')->group(function () {
 |--------------------------------------------------------------------------
 */
 
-Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:owner|admin'])->group(function () {
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     // Kategori
@@ -103,34 +102,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:owner|admin'])
         Route::get('/{order}', [AdminOrderController::class, 'show'])->name('show');
     });
 
-    // Absensi (Admin Side)
-    Route::prefix('mulai-absen')->name('absensi.')->group(function () {
-        Route::get('/', [\App\Http\Controllers\Admin\AbsensiController::class, 'index'])->name('index');
-        Route::get('/token', [\App\Http\Controllers\Admin\AbsensiController::class, 'getToken'])->name('token');
-    });
 });
 
-/*
-|--------------------------------------------------------------------------
-| Owner Routes — role: owner only
-|--------------------------------------------------------------------------
-*/
 
-Route::prefix('owner')->name('owner.')->middleware(['auth', 'role:owner'])->group(function () {
-    Route::get('/dashboard',  [OwnerDashboardController::class, 'index'])->name('dashboard');
-    Route::get('/revenue',    [OwnerRevenueController::class,   'index'])->name('revenue');
-    Route::get('/staff',      [OwnerStaffController::class,     'index'])->name('staff');
-});
-
-/*
-|--------------------------------------------------------------------------
-| Karyawan Routes — role: karyawan only
-|--------------------------------------------------------------------------
-*/
-
-Route::prefix('karyawan')->name('karyawan.')->middleware(['auth', 'role:karyawan'])->group(function () {
-    Route::get('/absensi', [KaryawanAbsensiController::class, 'index'])->name('absensi');
-    Route::post('/absensi/masuk', [KaryawanAbsensiController::class, 'clockIn'])->name('absensi.clock-in');
-    Route::post('/absensi/pulang', [KaryawanAbsensiController::class, 'clockOut'])->name('absensi.clock-out');
-    Route::post('/absensi/scan-qr', [KaryawanAbsensiController::class, 'scanQr'])->name('absensi.scan-qr');
-});

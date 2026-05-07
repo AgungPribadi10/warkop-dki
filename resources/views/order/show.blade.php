@@ -2,6 +2,12 @@
 
 @section('title', 'Pesanan #'.$order->order_code)
 
+@push('styles')
+<script type="text/javascript"
+  src="{{ config('midtrans.snap_url') }}"
+  data-client-key="{{ config('midtrans.client_key') }}"></script>
+@endpush
+
 @section('content')
 <section class="section">
 <div class="section-inner" style="max-width:750px;">
@@ -49,8 +55,7 @@
                     <div style="font-weight:600;">{{ $order->customer_phone }}</div>
                 </div>
                 <div>
-                    <div style="font-size:.75rem;color:var(--text-muted);margin-bottom:.2rem;">Email</div>
-                    <div style="font-weight:600;">{{ $order->customer_email }}</div>
+
                 </div>
                 @if($order->reservation)
                 <div>
@@ -114,10 +119,13 @@
             <!-- Actions -->
             <div style="display:flex;flex-direction:column;gap:.75rem;margin-top:1.5rem;">
                 @if($order->payment && $order->payment->payment_status === 'pending')
-                <form action="{{ route('payment.process', $order->payment->id) }}" method="POST">
-                    @csrf
-                    <button type="submit" class="btn btn-gold btn-full btn-lg">💳 Bayar Sekarang — {{ $order->formatted_total }}</button>
-                </form>
+                    @if(isset($snapToken))
+                        <button id="pay-button" class="btn btn-gold btn-full btn-lg">💳 Bayar Sekarang — {{ $order->formatted_total }}</button>
+                    @else
+                        <div class="alert alert-error">
+                            ⚠️ Gagal memuat metode pembayaran Midtrans. Silakan muat ulang halaman atau hubungi admin.
+                        </div>
+                    @endif
                 @endif
                 @if($order->status === 'paid')
                 <a href="{{ $order->whatsapp_link }}" target="_blank" class="btn btn-primary btn-full">💬 Konfirmasi via WhatsApp</a>
@@ -129,3 +137,31 @@
 </div>
 </section>
 @endsection
+
+@if(isset($snapToken))
+@push('scripts')
+<script type="text/javascript">
+    const payButton = document.getElementById('pay-button');
+    
+    // Fungsi untuk memicu popup
+    function triggerSnap() {
+        snap.pay('{{ $snapToken }}', {
+            onSuccess: function(result) { window.location.reload(); },
+            onPending: function(result) { window.location.reload(); },
+            onError: function(result) { alert("Pembayaran gagal!"); },
+            onClose: function() { console.log('Popup ditutup'); }
+        });
+    }
+
+    // Pemicu otomatis saat halaman dimuat
+    window.onload = function() {
+        triggerSnap();
+    };
+
+    // Pemicu saat tombol diklik (fallback)
+    payButton.addEventListener('click', function () {
+        triggerSnap();
+    });
+</script>
+@endpush
+@endif

@@ -78,6 +78,15 @@ class OrderController extends Controller
 
         $cartCount = $this->cartService->getCount();
 
-        return view('order.show', compact('order', 'cartCount'));
+        $snapToken = null;
+        if ($order->status === Order::STATUS_PENDING) {
+            try {
+                $snapToken = $this->paymentService->getSnapToken($order);
+            } catch (\Exception $e) {
+                \Illuminate\Support\Facades\Log::error('Midtrans Snap Token Error: ' . $e->getMessage());
+            }
+        }
+
+        return view('order.show', compact('order', 'cartCount', 'snapToken'));
     }
 }
